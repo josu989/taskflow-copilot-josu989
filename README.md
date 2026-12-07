@@ -15,5 +15,3 @@ git clone https://github.com/cursosmrugerio/academyApx26-clase.git $HOME\academy
 cd $HOME\academyApx26-clase
 git pull
 ```
-
-Nada de este repo se edita aquí: trabajas en el tuyo.
