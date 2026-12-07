@@ -17,6 +17,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -131,6 +133,35 @@ class TaskServiceTest {
     }
 
     @Nested
+    @DisplayName("sinResponsable")
+    class SinResponsable {
+
+        @Test
+        void sinResponsable_filtraYOrdenaPorFechaConNulosAlFinal() {
+            LocalDate hoy = LocalDate.now();
+            Task sinResponsableDiezDias = tareaConFecha(1L, "En diez días", null, hoy.plusDays(10));
+            Task conResponsable = tareaConFecha(2L, "Con responsable", 5L, hoy.plusDays(1));
+            Task sinFecha = tareaConFecha(3L, "Sin fecha", null, null);
+            Task sinResponsableDosDias = tareaConFecha(4L, "En dos días", null, hoy.plusDays(2));
+            when(repository.findAll()).thenReturn(List.of(
+                    sinResponsableDiezDias, conResponsable, sinFecha, sinResponsableDosDias));
+
+            List<Long> ids = service.sinResponsable().stream().map(Task::getId).toList();
+
+            assertEquals(List.of(4L, 1L, 3L), ids);
+        }
+
+        @Test
+        void sinResponsable_sinTareasSinResponsable_devuelveListaVacia() {
+            when(repository.findAll()).thenReturn(List.of(
+                    tarea(1L, "Con responsable", 5L),
+                    tarea(2L, "También con responsable", 6L)));
+
+            assertEquals(List.of(), service.sinResponsable());
+        }
+    }
+
+    @Nested
     @DisplayName("eliminar")
     class Eliminar {
 
@@ -157,8 +188,13 @@ class TaskServiceTest {
 
     /** Fabrica una Task de rehidratación REAL (dato, no mock). assigneeId null = sin responsable. */
     private Task tarea(Long id, String title, Long assigneeId) {
+        return tareaConFecha(id, title, assigneeId, null);
+    }
+
+    private Task tareaConFecha(Long id, String title, Long assigneeId, LocalDate dueDate) {
         try {
-            return new Task(id, title, "desc", TaskStatus.TODO, Priority.MED, PROYECTO, assigneeId, null);
+            return new Task(id, title, "desc", TaskStatus.TODO, Priority.MED,
+                    PROYECTO, assigneeId, dueDate);
         } catch (TaskValidationException e) {
             throw new IllegalStateException("dato de prueba inválido", e);
         }
