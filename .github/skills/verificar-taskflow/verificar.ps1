@@ -36,7 +36,7 @@ $ErrorActionPreference = 'Stop'
 
 # La raíz del repositorio está tres carpetas arriba de este script:
 # <raíz>/.github/skills/verificar-taskflow/verificar.ps1
-$raiz = (Resolve-Path (Join-Path $PSScriptRoot '..' '..' '..')).Path
+$raiz = "C:\Users\josu\academyApx26-clase\taskflow-api"
 # 127.0.0.1 y no localhost: en Windows localhost puede resolver primero a ::1 (IPv6) y la app
 # solo escucha en IPv4 127.0.0.1 (ver --server.address abajo).
 $base = "http://127.0.0.1:$Puerto"
@@ -214,3 +214,4 @@ if ($script:fallas -eq 0) {
 }
 Write-Host "RESULTADO: $($script:fallas) de $total con FALLA. Logs de la app: $logApp" -ForegroundColor Red
 exit 1
+
