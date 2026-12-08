@@ -1,0 +1,4 @@
+Builtin servers:
+  computer-use (local)
+  github-mcp-server (http)
+

@@ -1,0 +1,8 @@
+User servers:
+  playwright (local)
+  taskflow (local)
+
+Builtin servers:
+  computer-use (local)
+  github-mcp-server (http)
+
