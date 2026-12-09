@@ -76,7 +76,7 @@ index b49a2d2..398e3b6 100644
       * solo camino para "cambiar de estado", que además hereda la traducción a 422.
 diff --git a/src/test/java/com/taskflow/slice/ReasignarTareaControllerTest.java b/src/test/java/com/taskflow/slice/ReasignarTareaControllerTest.java
 new file mode 100644
-index 0000000..d91b74a
+index 0000000..26e4469
 --- /dev/null
 +++ b/src/test/java/com/taskflow/slice/ReasignarTareaControllerTest.java
 @@ -0,0 +1,117 @@
@@ -104,7 +104,7 @@ index 0000000..d91b74a
 +import java.util.Optional;
 +
 +import static org.mockito.ArgumentMatchers.any;
-+import static org.mockito.ArgumentMatchers.eq;
++import static org.mockito.ArgumentMatchers.anyLong;
 +import static org.mockito.Mockito.doThrow;
 +import static org.mockito.Mockito.never;
 +import static org.mockito.Mockito.verify;
@@ -186,7 +186,7 @@ index 0000000..d91b74a
 +                .andExpect(jsonPath("$.status").value(400))
 +                .andExpect(jsonPath("$.errors[0]").value("assigneeId: El responsable es obligatorio."));
 +
-+        verify(taskService, never()).reasignar(any(Task.class), eq(2L));
++        verify(taskService, never()).reasignar(any(Task.class), anyLong());
 +    }
 +
 +    private Task tarea(Long id, TaskStatus status, Long assigneeId) {

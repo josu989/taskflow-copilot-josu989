@@ -22,7 +22,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.util.Optional;
 
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -104,7 +104,7 @@ class ReasignarTareaControllerTest {
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.errors[0]").value("assigneeId: El responsable es obligatorio."));
 
-        verify(taskService, never()).reasignar(any(Task.class), eq(2L));
+        verify(taskService, never()).reasignar(any(Task.class), anyLong());
     }
 
     private Task tarea(Long id, TaskStatus status, Long assigneeId) {
