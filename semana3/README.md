@@ -12,7 +12,9 @@
 
 - **URL del PR (mergeado):** `https://github.com/josu989/taskflow-copilot-josu989/pull/6`
 - **Commit del merge en `main`:** `d7b9c58 (HEAD -> main, origin/main, origin/HEAD) Merge pull request #6 from josu989/feature/assignee`
-- **Comentarios de Copilot code review:** `2`
+- **Comentarios de Copilot code review:** `0`
+
+El PR #6 no tuvo una revisión formal de **Copilot code review**. Le pedí a Copilot que revisara el pull request en la conversación, pero eso llamó al agente de Copilot y no al code review solicitado desde **Reviewers → Copilot** esto debido a que en Reviewers se me quedo atascado copilot en el estado reviewing.
 
 ## 3. Cómo lo hice
 
@@ -29,9 +31,11 @@
 
 | # | Qué hizo mal el agente (archivo) | Quién lo detectó | Cómo quedó corregido |
 |---|---|---|---|
-| 1 | `No vi realemnete que que hiciera algo mal el agente, primero ejecutava el revisro y el test para ver si sigui bien las reglas` | `revisor / Copilot review / test` | `N/A` |
+| 1 | En `ReasignarTareaControllerTest`, el `verify(... never()).reasignar(any(Task.class), eq(2L))` solo comprobaba que no se usara el ID `2L`; una llamada incorrecta con otro ID habría pasado el test. | `revisor` | Se cambió a `verify(... never()).reasignar(any(Task.class), anyLong())` en el commit `6c57eec`, para verificar que no se invoque con ningún `assigneeId`. |
+| 2 | Copilot recomendó revisar la concurrencia del cambio de responsable. | `Copilot en el PR #6` | No se aplicó un cambio adicional porque la especificación del endpoint no define control de concurrencia ni versionado; el endpoint conserva el alcance solicitado. |
+| 3 | Copilot recomendó probar `assigneeId = 0` y una petición sin token. | `Copilot en el PR #6` | No se añadieron casos nuevos al test slice: `verificar.ps1` ya comprueba el rechazo de `assigneeId = 0` y la respuesta `401` sin token. |
 
-**Lo que el agente hizo bien a la primera** (una o dos líneas): `ni uno`
+**Lo que el agente hizo bien a la primera** (una o dos líneas): Implementó el endpoint `PATCH /tasks/{id}/assignee` con un DTO validado, respetó la regla de no reasignar tareas `DONE`, añadió los tests unitario y slice, y la comprobación REST terminó con `16/16 OK`.
 
 ## 5. Comprobaciones REST
 
